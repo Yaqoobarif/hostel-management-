@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}ثبت‌نام{% endblock %}{% block content %}
+<section class="auth-card"><h1>📝 ثبت‌نام</h1><p>حساب جدید به‌صورت Accountant ساخته می‌شود.</p><form method="post" class="form-grid"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>نام کامل<input name="name" required minlength="3"></label><label>ایمیل<input type="email" name="email" required></label><label>رمز عبور<input type="password" name="password" required minlength="8"></label><label>تأیید رمز عبور<input type="password" name="confirm_password" required minlength="8"></label><button class="btn primary">ساخت حساب</button></form><p><a href="{{ url_for('auth.login') }}">بازگشت به ورود</a></p></section>
+{% endblock %}

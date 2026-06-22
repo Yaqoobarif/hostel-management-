@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}
+<div class="page-head"><div><h1>داشبورد</h1><p>زمان سیستم: {{ app_timezone }}</p></div><a class="btn primary" href="{{ url_for('payments.new_payment') }}">+ ثبت پرداخت</a></div>
+<section class="stats">
+<div class="stat"><span>عواید امروز</span><strong>{{ "{:,.2f}".format(today_total) }} افغانی</strong></div>
+<div class="stat"><span>عواید ماه</span><strong>{{ "{:,.2f}".format(month_total) }} افغانی</strong></div>
+<div class="stat"><span>عواید سال</span><strong>{{ "{:,.2f}".format(year_total) }} افغانی</strong></div>
+<div class="stat"><span>تعداد محصلان</span><strong>{{ student_count }}</strong></div>
+</section>
+<section class="panel"><h2>نمودار عواید ماه جاری</h2><canvas id="revenueChart" data-url="{{ url_for('main.revenue_chart') }}"></canvas></section>
+<section class="panel"><div class="section-head"><h2>آخرین پرداخت‌ها</h2><a href="{{ url_for('payments.list_payments') }}">مشاهده همه</a></div>
+<div class="table-wrap"><table><thead><tr><th>رسید</th><th>محصل</th><th>مقدار</th><th>نوع</th><th>تاریخ</th></tr></thead><tbody>{% for p in recent_payments %}<tr><td>{{ p.receipt_number }}</td><td>{{ p.student.first_name }}</td><td>{{ "{:,.2f}".format(p.amount) }}</td><td>{{ p.fee_type }}</td><td>{{ p.paid_at|af_datetime }}</td></tr>{% else %}<tr><td colspan="5">هنوز پرداختی ثبت نشده است.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
